@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- TypeScript 5.x (Frontend), Python 3.11+ (Backend) + Next.js 16+, Better Auth, FastAPI, PyJWT (001-cross-service-auth)
+- Neon Serverless PostgreSQL (for user accounts via Better Auth) (001-cross-service-auth)
+
+## Recent Changes
+- 001-cross-service-auth: Added TypeScript 5.x (Frontend), Python 3.11+ (Backend) + Next.js 16+, Better Auth, FastAPI, PyJWT
