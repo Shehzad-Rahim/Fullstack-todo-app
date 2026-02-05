@@ -212,6 +212,7 @@ See `.specify/memory/constitution.md` for code quality, testing, performance, se
 ## Active Technologies
 - TypeScript 5.x (Frontend), Python 3.11+ (Backend) + Next.js 16+, Better Auth, FastAPI, PyJWT (001-cross-service-auth)
 - Neon Serverless PostgreSQL (for user accounts via Better Auth) (001-cross-service-auth)
+- Python 3.11+ + FastAPI, SQLModel, psycopg2-binary, Pydantic (002-task-crud-api)
 
 ## Recent Changes
 - 001-cross-service-auth: Added TypeScript 5.x (Frontend), Python 3.11+ (Backend) + Next.js 16+, Better Auth, FastAPI, PyJWT

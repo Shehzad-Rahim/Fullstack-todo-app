@@ -1,14 +1,28 @@
 """FastAPI application entry point."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import users
+from app.api.v1 import users, tasks
+from app.core.database import create_db_and_tables
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan handler for startup/shutdown events."""
+    # Startup: Create database tables
+    create_db_and_tables()
+    yield
+    # Shutdown: Nothing to clean up
+
 
 app = FastAPI(
     title="Todo API",
     description="Fullstack Todo Application API with JWT authentication",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 # CORS configuration for frontend
@@ -22,6 +36,7 @@ app.add_middleware(
 
 # Register API routers
 app.include_router(users.router, prefix="/api/v1")
+app.include_router(tasks.router, prefix="/api/v1")
 
 
 @app.get("/health")
