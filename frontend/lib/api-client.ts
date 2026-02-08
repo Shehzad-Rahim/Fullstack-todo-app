@@ -1,4 +1,4 @@
-import { authClient } from "./auth-client";
+import { getJwtToken } from "./auth-client";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
@@ -17,13 +17,22 @@ export async function apiClient<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const session = await authClient.getSession();
+  const token = await getJwtToken();
+
+  // Debug logging
+  console.log(`[API] ${options.method || "GET"} ${endpoint}`);
+  console.log(`[API] Token present: ${!!token}`);
+  if (token) {
+    console.log(`[API] Token preview: ${token.substring(0, 50)}...`);
+  }
 
   const headers = new Headers(options.headers);
   headers.set("Content-Type", "application/json");
 
-  if (session?.data?.session?.token) {
-    headers.set("Authorization", `Bearer ${session.data.session.token}`);
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  } else {
+    console.warn("[API] No token available - request will likely fail with 401");
   }
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
@@ -31,13 +40,7 @@ export async function apiClient<T>(
     headers,
   });
 
-  if (response.status === 401) {
-    // Redirect to login on unauthorized
-    if (typeof window !== "undefined") {
-      window.location.href = "/login";
-    }
-    throw new ApiError(401, "Unauthorized", "Authentication required");
-  }
+  console.log(`[API] Response: ${response.status} ${response.statusText}`);
 
   if (!response.ok) {
     const errorText = await response.text().catch(() => "Unknown error");
@@ -70,4 +73,10 @@ export const api = {
     }),
 
   delete: <T>(endpoint: string) => apiClient<T>(endpoint, { method: "DELETE" }),
+
+  patch: <T>(endpoint: string, data?: unknown) =>
+    apiClient<T>(endpoint, {
+      method: "PATCH",
+      body: data ? JSON.stringify(data) : undefined,
+    }),
 };

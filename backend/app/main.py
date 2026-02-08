@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import users, tasks
+from app.api.v1 import tasks
 from app.core.database import create_db_and_tables
 
 
@@ -35,7 +35,7 @@ app.add_middleware(
 )
 
 # Register API routers
-app.include_router(users.router, prefix="/api/v1")
+# Tasks API - user identity comes from JWT token, not URL
 app.include_router(tasks.router, prefix="/api/v1")
 
 

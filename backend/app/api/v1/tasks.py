@@ -1,4 +1,9 @@
-"""Task management REST API endpoints."""
+"""Task management REST API endpoints.
+
+All routes derive user identity from the JWT token, NOT from URL parameters.
+This ensures proper authorization - the user cannot access other users' tasks
+by manipulating URL parameters.
+"""
 
 import uuid
 
@@ -6,7 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
-from app.auth.dependencies import VerifiedUserId
+from app.auth.dependencies import CurrentUserId
 from app.core.database import get_session
 from app.services.task_service import TaskService
 
@@ -30,24 +35,24 @@ class TaskUpdate(BaseModel):
     )
 
 
-# Router
-
+# Router - NO user_id in path, user comes from token
 router = APIRouter(
-    prefix="/users/{user_id}/tasks",
+    prefix="/tasks",
     tags=["tasks"],
 )
 
 
 @router.get("")
 def list_tasks(
-    verified_user: VerifiedUserId,
+    current_user: CurrentUserId,
     session: Session = Depends(get_session),
 ):
     """List all tasks for the authenticated user.
 
+    User ID is extracted from the JWT token, not from URL.
     Returns a list of all tasks owned by the user.
     """
-    service = TaskService(session, verified_user)
+    service = TaskService(session, current_user)
     tasks = service.list_tasks()
     return {"tasks": tasks}
 
@@ -55,14 +60,15 @@ def list_tasks(
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_task(
     task_data: TaskCreate,
-    verified_user: VerifiedUserId,
+    current_user: CurrentUserId,
     session: Session = Depends(get_session),
 ):
     """Create a new task for the authenticated user.
 
-    The task is automatically associated with the authenticated user's ID.
+    The task is automatically associated with the authenticated user's ID
+    from the JWT token.
     """
-    service = TaskService(session, verified_user)
+    service = TaskService(session, current_user)
     task = service.create_task(task_data.title)
     return task
 
@@ -70,14 +76,14 @@ def create_task(
 @router.get("/{task_id}")
 def get_task(
     task_id: uuid.UUID,
-    verified_user: VerifiedUserId,
+    current_user: CurrentUserId,
     session: Session = Depends(get_session),
 ):
     """Get a specific task by ID.
 
     Returns 404 if the task doesn't exist or doesn't belong to the user.
     """
-    service = TaskService(session, verified_user)
+    service = TaskService(session, current_user)
     task = service.get_task(task_id)
     if not task:
         raise HTTPException(
@@ -91,7 +97,7 @@ def get_task(
 def update_task(
     task_id: uuid.UUID,
     task_data: TaskUpdate,
-    verified_user: VerifiedUserId,
+    current_user: CurrentUserId,
     session: Session = Depends(get_session),
 ):
     """Update a task's title.
@@ -105,7 +111,7 @@ def update_task(
             detail="No update data provided"
         )
 
-    service = TaskService(session, verified_user)
+    service = TaskService(session, current_user)
     task = service.update_task(task_id, task_data.title)
     if not task:
         raise HTTPException(
@@ -118,7 +124,7 @@ def update_task(
 @router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_task(
     task_id: uuid.UUID,
-    verified_user: VerifiedUserId,
+    current_user: CurrentUserId,
     session: Session = Depends(get_session),
 ):
     """Delete a task.
@@ -126,7 +132,7 @@ def delete_task(
     Permanently removes the task from the database.
     Returns 404 if the task doesn't exist or doesn't belong to the user.
     """
-    service = TaskService(session, verified_user)
+    service = TaskService(session, current_user)
     if not service.delete_task(task_id):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -137,7 +143,7 @@ def delete_task(
 @router.patch("/{task_id}/complete")
 def toggle_complete(
     task_id: uuid.UUID,
-    verified_user: VerifiedUserId,
+    current_user: CurrentUserId,
     session: Session = Depends(get_session),
 ):
     """Toggle the completion status of a task.
@@ -146,7 +152,7 @@ def toggle_complete(
     If the task is complete, it becomes incomplete.
     Returns 404 if the task doesn't exist or doesn't belong to the user.
     """
-    service = TaskService(session, verified_user)
+    service = TaskService(session, current_user)
     task = service.toggle_complete(task_id)
     if not task:
         raise HTTPException(
