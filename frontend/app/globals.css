@@ -1,3 +1,97 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply text-gray-900;
+  }
+}
+
+@layer components {
+  /* Gradient background for welcome screen */
+  .bg-gradient-welcome {
+    background: linear-gradient(
+      135deg,
+      #c4b5fd 0%,
+      #f9a8d4 40%,
+      #fde68a 100%
+    );
+  }
+
+  /* Soft card styles */
+  .card-soft {
+    @apply bg-white rounded-3xl shadow-card p-6 transition-all duration-200;
+  }
+
+  .card-soft:hover {
+    @apply shadow-soft;
+  }
+
+  /* Category card colors */
+  .card-category-blue {
+    @apply bg-blue-50 border border-blue-100;
+  }
+
+  .card-category-mint {
+    @apply bg-emerald-50 border border-emerald-100;
+  }
+
+  .card-category-purple {
+    @apply bg-violet-50 border border-violet-100;
+  }
+
+  .card-category-peach {
+    @apply bg-orange-50 border border-orange-100;
+  }
+
+  /* Primary button style */
+  .btn-primary {
+    @apply bg-brand-purple text-white font-semibold py-4 px-8 rounded-full
+           shadow-soft hover:shadow-lg hover:bg-violet-600
+           transition-all duration-200 active:scale-95;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-gray-500 hover:text-gray-700 hover:bg-gray-100
+           rounded-xl p-2 transition-colors duration-150;
+  }
+
+  /* Task checkbox */
+  .task-checkbox {
+    @apply w-6 h-6 rounded-full border-2 border-gray-300
+           flex items-center justify-center cursor-pointer
+           hover:border-brand-purple transition-colors duration-150;
+  }
+
+  .task-checkbox.checked {
+    @apply bg-brand-purple border-brand-purple;
+  }
+
+  /* Input styles */
+  .input-modern {
+    @apply w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl
+           focus:outline-none focus:ring-2 focus:ring-brand-purple/30
+           focus:border-brand-purple transition-all duration-200
+           placeholder:text-gray-400;
+  }
+
+  /* Avatar */
+  .avatar {
+    @apply w-12 h-12 rounded-full bg-gradient-to-br from-brand-purple to-brand-pink
+           flex items-center justify-center text-white font-semibold shadow-soft;
+  }
+}
+
+@layer utilities {
+  /* Safe area padding for mobile */
+  .safe-bottom {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}

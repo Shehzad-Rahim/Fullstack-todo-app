@@ -21,9 +21,9 @@ export function TaskList({
 }: TaskListProps) {
   if (isLoading) {
     return (
-      <div className="py-12">
-        <LoadingSpinner size="lg" className="mx-auto" />
-        <p className="text-center text-gray-500 mt-4">Loading tasks...</p>
+      <div className="py-16 text-center">
+        <LoadingSpinner size="lg" className="mx-auto text-brand-purple" />
+        <p className="text-gray-500 mt-4">Loading your tasks...</p>
       </div>
     );
   }
@@ -37,14 +37,27 @@ export function TaskList({
   }
 
   return (
-    <div className="space-y-2">
-      {tasks.map((task) => (
-        <TaskItem
-          key={task.id}
-          task={task}
-          onUpdate={onRefresh}
-        />
-      ))}
+    <div>
+      {/* Section header */}
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-lg font-semibold text-gray-800">
+          Today&apos;s Tasks
+        </h2>
+        <span className="text-sm text-gray-500">
+          {tasks.length} {tasks.length === 1 ? "task" : "tasks"}
+        </span>
+      </div>
+
+      {/* Task list */}
+      <div className="space-y-3">
+        {tasks.map((task) => (
+          <TaskItem
+            key={task.id}
+            task={task}
+            onUpdate={onRefresh}
+          />
+        ))}
+      </div>
     </div>
   );
 }
