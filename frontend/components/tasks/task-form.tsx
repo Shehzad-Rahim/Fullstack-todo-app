@@ -66,7 +66,7 @@ export function TaskForm({ onTaskCreated }: TaskFormProps) {
               if (error) setError(null);
             }}
             placeholder="Add a new task..."
-            className="flex-grow bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none text-base"
+            className="flex-grow bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none text-base sm:w-full w-[140px]"
             disabled={isSubmitting}
             maxLength={MAX_TITLE_LENGTH}
             aria-label="New task title"

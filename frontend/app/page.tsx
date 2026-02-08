@@ -24,7 +24,6 @@ export default function HomePage() {
       <div className="min-h-screen bg-gradient-welcome flex items-center justify-center">
         <div className="text-center">
           <LoadingSpinner size="lg" className="text-white" />
-          <p className="mt-4 text-white/80">Loading...</p>
         </div>
       </div>
     );

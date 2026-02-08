@@ -12,7 +12,7 @@ export default function LoginPage() {
             <Link href="/" className="inline-block mb-6">
               <div className="w-16 h-16 mx-auto bg-gradient-to-br from-brand-purple to-brand-pink rounded-2xl flex items-center justify-center shadow-soft">
                 <svg
-                  className="w-8 h-8 text-white"
+                  className="w-8 h-8 text-gray-400"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
